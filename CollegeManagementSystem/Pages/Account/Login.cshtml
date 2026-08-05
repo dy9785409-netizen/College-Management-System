@@ -1,0 +1,118 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>College Management System</h3>
+                    <p class="mb-0">Admin Login</p>
+                </div>
+
+                <div class="card-body">
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <form method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+
+                            <label asp-for="Login.Email"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Login.Email"
+                                   class="form-control"
+                                   placeholder="Enter Email" />
+
+                            <span asp-validation-for="Login.Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+
+                            <label asp-for="Login.Password"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Login.Password"
+                                   class="form-control"
+                                   placeholder="Enter Password" />
+
+                            <span asp-validation-for="Login.Password"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Remember Me + Forgot Password -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div class="form-check">
+
+                                <input asp-for="Login.RememberMe"
+                                       class="form-check-input" />
+
+                                <label asp-for="Login.RememberMe"
+                                       class="form-check-label">
+                                    Remember Me
+                                </label>
+
+                            </div>
+
+                            <a asp-page="/Account/ForgotPassword"
+                               class="text-decoration-none">
+                                Forgot Password?
+                            </a>
+
+                        </div>
+
+                        <!-- Login Button -->
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Login
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<h6 style=" text-align:center"> if you want to watch our project used this details </h6>
+<p style=" text-align:center">Email:admin@gmail.com</p>
+<p style=" text-align:center">Password Admin@123</p>
+
+
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

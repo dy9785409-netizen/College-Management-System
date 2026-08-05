@@ -1,0 +1,90 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Teachers.IndexModel
+
+@{
+    ViewData["Title"] = "Teachers";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>Teacher List</h2>
+
+    <a asp-page="Create" class="btn btn-primary">
+        + Add Teacher
+    </a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Employee Code</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Qualification</th>
+            <th>Experience</th>
+            <th>Status</th>
+            <th width="180">Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model.Teachers)
+        {
+            <tr>
+
+                <td>@item.EmployeeCode</td>
+
+                <td>@item.FirstName @item.LastName</td>
+
+                <td>@item.Department?.DepartmentName</td>
+
+                <td>@item.Phone</td>
+
+                <td>@item.Email</td>
+
+                <td>@item.Qualification</td>
+
+                <td>@item.Experience Years</td>
+
+                <td>
+                    @if (item.Status)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactive</span>
+                    }
+                </td>
+
+                <td>
+
+                    <a asp-page="Edit"
+                       asp-route-id="@item.TeacherId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="Delete"
+                       asp-route-id="@item.TeacherId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

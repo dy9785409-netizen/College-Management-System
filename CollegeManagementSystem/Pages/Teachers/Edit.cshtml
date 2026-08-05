@@ -1,0 +1,103 @@
+﻿@page "{id:int}"
+@model CollegeManagementSystem.Pages.Teachers.EditModel
+
+@{
+    ViewData["Title"] = "Edit Teacher";
+}
+
+<h2 class="mb-4">Edit Teacher</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Teacher.TeacherId" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Teacher.EmployeeCode" class="form-label"></label>
+            <input asp-for="Teacher.EmployeeCode" class="form-control" />
+            <span asp-validation-for="Teacher.EmployeeCode" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Department</label>
+
+            <select asp-for="Teacher.DepartmentId"
+                    asp-items="Model.DepartmentList"
+                    class="form-select">
+                <option value="">-- Select Department --</option>
+            </select>
+
+            <span asp-validation-for="Teacher.DepartmentId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Teacher.FirstName" class="form-label"></label>
+            <input asp-for="Teacher.FirstName" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Teacher.LastName" class="form-label"></label>
+            <input asp-for="Teacher.LastName" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Teacher.Phone" class="form-label"></label>
+
+            <input asp-for="Teacher.Phone"
+                   class="form-control"
+                   type="text"
+                   maxlength="10"
+                   inputmode="numeric"
+                   pattern="[0-9]{10}"
+                   oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" />
+
+            <span asp-validation-for="Teacher.Phone"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Teacher.Email" class="form-label"></label>
+            <input asp-for="Teacher.Email" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Teacher.Qualification" class="form-label"></label>
+            <input asp-for="Teacher.Qualification" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Teacher.Experience" class="form-label"></label>
+            <input asp-for="Teacher.Experience" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Teacher.JoiningDate" class="form-label"></label>
+            <input asp-for="Teacher.JoiningDate" type="date" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3 mt-4">
+            <div class="form-check">
+                <input asp-for="Teacher.Status" class="form-check-input" />
+                <label asp-for="Teacher.Status" class="form-check-label"></label>
+            </div>
+        </div>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update
+    </button>
+
+    <a asp-page="Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

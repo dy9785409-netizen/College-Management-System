@@ -1,0 +1,330 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Results.IndexModel
+
+@{
+    ViewData["Title"] = "Student Result";
+}
+
+<style>
+    /* ================================
+           PRINT CSS
+           ================================ */
+    @@media print {
+        /* Sidebar / Navbar / Header hide */
+        aside,
+        header,
+        nav,
+        footer,
+        .sidebar,
+        .topbar,
+        .navbar,
+        .header,
+        .no-print {
+            display: none !important;
+        }
+        /* Main content full width */
+        body,
+        html {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
+        }
+
+        main,
+        .main-content,
+        .content,
+        .container,
+        .container-fluid {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        /* Result area */
+        .result-print-area {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 20px !important;
+        }
+        /* Table print correctly */
+        table {
+            width: 100% !important;
+        }
+        /* Remove unnecessary shadows */
+        .card {
+            box-shadow: none !important;
+        }
+    }
+</style>
+
+
+<div class="result-print-area">
+
+    <h2>Student Result / Report Card</h2>
+
+    <hr />
+
+
+    <!-- ================================
+         STUDENT SELECTION
+         Print में hide होगा
+         ================================ -->
+    <form method="get" class="mb-4 no-print">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Select Student
+                </label>
+
+                <select asp-for="StudentId"
+                        asp-items="Model.StudentList"
+                        class="form-select">
+
+                    <option value="">
+                        -- Select Student --
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-2 d-flex align-items-end">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    View Result
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+
+    @if (Model.Student != null)
+    {
+        <!-- ================================
+             STUDENT INFORMATION
+             ================================ -->
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+
+                <h4>
+                    Student Information
+                </h4>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Enrollment No:</strong>
+
+                    @Model.Student.EnrollmentNo
+                </p>
+
+
+                <p>
+                    <strong>Name:</strong>
+
+                    @Model.Student.FirstName
+                    @Model.Student.LastName
+                </p>
+
+
+                <p>
+                    <strong>Department:</strong>
+
+                    @Model.Student.Department?.DepartmentName
+                </p>
+
+
+                <p>
+                    <strong>Course:</strong>
+
+                    @Model.Student.Course?.CourseName
+                </p>
+
+
+                <p>
+                    <strong>Semester:</strong>
+
+                    @Model.Student.CurrentSemester
+                </p>
+
+            </div>
+
+        </div>
+
+
+        @if (Model.Marks.Any())
+        {
+            <!-- ================================
+                 MARKS TABLE
+                 ================================ -->
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>
+                            Subject
+                        </th>
+
+                        <th>
+                            Exam
+                        </th>
+
+                        <th>
+                            Obtained
+                        </th>
+
+                        <th>
+                            Total
+                        </th>
+
+                        <th>
+                            Grade
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @foreach (var mark in Model.Marks)
+                    {
+                        <tr>
+
+                            <td>
+                                @mark.Subject?.SubjectName
+                            </td>
+
+
+                            <td>
+                                @mark.Exam?.ExamName
+                            </td>
+
+
+                            <td>
+                                @mark.ObtainedMarks
+                            </td>
+
+
+                            <td>
+                                @mark.TotalMarks
+                            </td>
+
+
+                            <td>
+                                @mark.Grade
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+
+            <!-- ================================
+                 RESULT SUMMARY
+                 ================================ -->
+
+            <div class="card mt-4">
+
+                <div class="card-body">
+
+                    <h5>
+
+                        Total:
+
+                        @Model.TotalObtained /
+
+                        @Model.TotalMaximum
+
+                    </h5>
+
+
+                    <h5>
+
+                        Percentage:
+
+                        @Model.Percentage.ToString("0.00")%
+
+                    </h5>
+
+
+                    <h5>
+
+                        Overall Grade:
+
+                        @Model.OverallGrade
+
+                    </h5>
+
+
+                    <h5>
+
+                        Result:
+
+                        @if (Model.ResultStatus == "Pass")
+                        {
+                            <span class="badge bg-success">
+
+                                PASS
+
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+
+                                FAIL
+
+                            </span>
+                        }
+
+                    </h5>
+
+
+                    <!-- Print Button -->
+
+                    <button type="button"
+                            onclick="window.print()"
+                            class="btn btn-success mt-3 no-print">
+
+                        Print Result
+
+                    </button>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+
+                No marks found for this student.
+
+            </div>
+        }
+    }
+
+</div>

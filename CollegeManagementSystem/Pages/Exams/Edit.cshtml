@@ -1,0 +1,74 @@
+﻿@page "{id:int}"
+@model CollegeManagementSystem.Pages.Exams.EditModel
+
+@{
+    ViewData["Title"] = "Edit Exam";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+            <h3>Edit Exam</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Exam.ExamId" />
+
+                <div class="mb-3">
+                    <label asp-for="Exam.ExamName" class="form-label"></label>
+                    <input asp-for="Exam.ExamName" class="form-control" />
+                    <span asp-validation-for="Exam.ExamName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Exam.Semester" class="form-label"></label>
+                    <select asp-for="Exam.Semester" class="form-select">
+                        <option value="">-- Select Semester --</option>
+
+                        @for (int i = 1; i <= 8; i++)
+                        {
+                            <option value="@i">Semester @i</option>
+                        }
+
+                    </select>
+                    <span asp-validation-for="Exam.Semester" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Exam.ExamDate" class="form-label"></label>
+                    <input asp-for="Exam.ExamDate" type="date" class="form-control" />
+                    <span asp-validation-for="Exam.ExamDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Exam.TotalMarks" class="form-label"></label>
+                    <input asp-for="Exam.TotalMarks" class="form-control" />
+                    <span asp-validation-for="Exam.TotalMarks" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="Exam.Status" class="form-check-input" />
+                    <label asp-for="Exam.Status" class="form-check-label"></label>
+                </div>
+
+                <button type="submit" class="btn btn-warning">
+                    Update
+                </button>
+
+                <a asp-page="Index" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

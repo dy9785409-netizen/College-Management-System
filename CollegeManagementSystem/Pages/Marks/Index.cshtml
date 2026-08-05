@@ -1,0 +1,75 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Marks.IndexModel
+
+@{
+    ViewData["Title"] = "Marks";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Marks List</h2>
+
+    <a asp-page="Create" class="btn btn-primary">
+        Add New Marks
+    </a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Exam</th>
+            <th>Obtained Marks</th>
+            <th>Total Marks</th>
+            <th>Grade</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model.Marks.Any())
+        {
+            @foreach (var mark in Model.Marks)
+            {
+                <tr>
+                    <td>
+                        @mark.Student?.FirstName
+                        @mark.Student?.LastName
+                    </td>
+
+                    <td>@mark.Subject?.SubjectName</td>
+
+                    <td>@mark.Exam?.ExamName</td>
+
+                    <td>@mark.ObtainedMarks</td>
+
+                    <td>@mark.TotalMarks</td>
+
+                    <td>@mark.Grade</td>
+
+                    <td>
+                        <a asp-page="Edit"
+                           asp-route-id="@mark.MarkId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-page="Delete"
+                           asp-route-id="@mark.MarkId"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">
+                    No marks found.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,84 @@
+﻿@page "{id:int}"
+@model CollegeManagementSystem.Pages.Courses.EditModel
+
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<h2 class="mb-4">Edit Course</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Course.CourseId" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Department</label>
+
+        <select asp-for="Course.DepartmentId"
+                asp-items="Model.DepartmentList"
+                class="form-select">
+
+            <option value="">-- Select Department --</option>
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Course.CourseCode" class="form-label"></label>
+        <input asp-for="Course.CourseCode" class="form-control" />
+        <span asp-validation-for="Course.CourseCode" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Course.CourseName" class="form-label"></label>
+        <input asp-for="Course.CourseName" class="form-control" />
+        <span asp-validation-for="Course.CourseName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Course.Duration" class="form-label"></label>
+        <input asp-for="Course.Duration" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Course.SemesterCount" class="form-label"></label>
+        <input asp-for="Course.SemesterCount" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Course.Fees" class="form-label"></label>
+        <input asp-for="Course.Fees" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+
+        <input asp-for="Course.Status"
+               class="form-check-input" />
+
+        <label asp-for="Course.Status"
+               class="form-check-label"></label>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Update
+
+    </button>
+
+    <a asp-page="Index"
+       class="btn btn-secondary">
+
+        Back
+
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

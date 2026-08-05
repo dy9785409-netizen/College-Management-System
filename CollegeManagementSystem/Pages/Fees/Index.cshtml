@@ -1,0 +1,75 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Fees.IndexModel
+
+@{
+    ViewData["Title"] = "Fees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>Fee Collection</h2>
+
+    <a asp-page="Create" class="btn btn-primary">
+        + Collect Fee
+    </a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Student</th>
+            <th>Total Fee</th>
+            <th>Paid</th>
+            <th>Due</th>
+            <th>Payment Date</th>
+            <th>Status</th>
+            <th width="180">Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model.Fees)
+        {
+            <tr>
+
+                <td>@item.Student?.FirstName @item.Student?.LastName</td>
+
+                <td>@item.TotalAmount</td>
+
+                <td>@item.PaidAmount</td>
+
+                <td>@item.DueAmount</td>
+
+                <td>@item.PaymentDate.ToShortDateString()</td>
+
+                <td>@item.Status</td>
+
+                <td>
+
+                    <a asp-page="Edit"
+                       asp-route-id="@item.FeeId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="Delete"
+                       asp-route-id="@item.FeeId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

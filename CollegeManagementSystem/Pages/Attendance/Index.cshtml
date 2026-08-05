@@ -1,0 +1,67 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Attendance.IndexModel
+
+@{
+    ViewData["Title"] = "Attendance List";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>Attendance List</h2>
+
+    <a asp-page="Create" class="btn btn-primary">
+        + Add Attendance
+    </a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th width="180">Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model.Attendances)
+        {
+            <tr>
+
+                <td>@item.Student?.FirstName @item.Student?.LastName</td>
+
+                <td>@item.Subject?.SubjectName</td>
+
+                <td>@item.AttendanceDate.ToShortDateString()</td>
+
+                <td>@item.Status</td>
+
+                <td>
+
+                    <a asp-page="Edit"
+                       asp-route-id="@item.AttendanceId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="Delete"
+                       asp-route-id="@item.AttendanceId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

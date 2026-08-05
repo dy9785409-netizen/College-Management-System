@@ -1,0 +1,68 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Exams.IndexModel
+
+@{
+    ViewData["Title"] = "Exam List";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Exam List</h2>
+
+    <a asp-page="Create" class="btn btn-primary">
+        Add New Exam
+    </a>
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Exam Name</th>
+            <th>Semester</th>
+            <th>Exam Date</th>
+            <th>Total Marks</th>
+            <th>Status</th>
+            <th width="180">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model.Exams)
+        {
+            <tr>
+
+                <td>@item.ExamName</td>
+
+                <td>@item.Semester</td>
+
+                <td>@item.ExamDate.ToString("dd-MMM-yyyy")</td>
+
+                <td>@item.TotalMarks</td>
+
+                <td>
+                    @(item.Status ? "Active" : "Inactive")
+                </td>
+
+                <td>
+
+                    <a asp-page="Edit"
+                       asp-route-id="@item.ExamId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="Delete"
+                       asp-route-id="@item.ExamId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

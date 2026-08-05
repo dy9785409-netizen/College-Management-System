@@ -1,0 +1,60 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mt-5">
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <h1 class="display-4">
+            Welcome, @User.Identity.Name 👋
+        </h1>
+
+        <h3 class="text-secondary mt-3">
+            Manage students, teachers, courses, attendance, fees, exams and results
+            efficiently from one place.
+        </h3>
+
+        <h5 class="text-secondary fw-bold">
+            A complete College Management System for smooth and organized administration.
+        </h5>
+
+        <div class="mt-4">
+            <a asp-page="/Dashboard/Index"
+               class="btn btn-primary btn-lg px-4">
+                Go to Dashboard
+            </a>
+
+            <a asp-page="/Account/Logout"
+               class="btn btn-danger btn-lg px-4 ms-2">
+                Logout
+            </a>
+        </div>
+    }
+    else
+    {
+        <h1 class="display-4">
+            Welcome to College ERP 👋
+        </h1>
+
+        <p class="lead text-muted mt-3">
+            Manage students, teachers, courses, attendance, fees, exams and results
+            efficiently from one place.
+        </p>
+
+        <p class="text-secondary fw-bold">
+            A complete College Management System for smooth and organized administration.
+        </p>
+
+        <div class="mt-4">
+            <a asp-page="/Account/Login"
+               class="btn btn-primary btn-lg px-5">
+                Login
+            </a>
+        </div>
+    }
+
+</div>

@@ -1,0 +1,273 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Dashboard.IndexModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-1"> Admin Dashboard</h2>
+<h3 style="background-color:blue; color: white;  text-align:center;" >Dinesh Kumar</h3>
+<p class="text-muted mb-4">
+    College Management System 
+</p>
+
+<!-- =========================
+     SUMMARY CARDS
+     ========================= -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="mb-3">
+
+
+
+
+
+
+
+                <h6 class="text-muted">👨‍🎓 Total Students</h6>
+                <h2 class="fw-bold">@Model.TotalStudents</h2>
+
+                <a asp-page="/Students/Index"
+                   class="btn btn-sm btn-primary">
+                    View Students
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">👨‍🏫 Total Teachers</h6>
+                <h2 class="fw-bold">@Model.TotalTeachers</h2>
+
+                <a asp-page="/Teachers/Index"
+                   class="btn btn-sm btn-primary">
+                    View Teachers
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">📚 Total Courses</h6>
+                <h2 class="fw-bold">@Model.TotalCourses</h2>
+
+                <a asp-page="/Courses/Index"
+                   class="btn btn-sm btn-primary">
+                    View Courses
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">🏢 Departments</h6>
+                <h2 class="fw-bold">@Model.TotalDepartments</h2>
+
+                <a asp-page="/Departments/Index"
+                   class="btn btn-sm btn-primary">
+                    View Departments
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FEES SUMMARY
+     ========================= -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">💰 Total Fees</h6>
+                <h3>₹@Model.TotalFees.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">✅ Fees Collected</h6>
+                <h3 class="text-success">
+                    ₹@Model.TotalFeesCollected.ToString("N2")
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">⏳ Pending Fees</h6>
+                <h3 class="text-danger">
+                    ₹@Model.PendingFees.ToString("N2")
+                </h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     RECENT STUDENTS
+     ========================= -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Recent Students</h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Enrollment No</th>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.RecentStudents.Any())
+                    {
+                        @foreach (var student in Model.RecentStudents)
+                        {
+                            <tr>
+                                <td>@student.EnrollmentNo</td>
+
+                                <td>
+                                    @student.FirstName
+                                    @student.LastName
+                                </td>
+
+                                <td>
+                                    @student.Course?.CourseName
+                                </td>
+
+                                <td>
+                                    @student.CurrentSemester
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4"
+                                class="text-center text-muted">
+                                No students found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     RECENT FEE PAYMENTS
+     ========================= -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Recent Fee Payments</h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Total Amount</th>
+                        <th>Paid Amount</th>
+                        <th>Due Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.RecentFees.Any())
+                    {
+                        @foreach (var fee in Model.RecentFees)
+                        {
+                            <tr>
+
+                                <td>
+                                    @fee.Student?.FirstName
+                                    @fee.Student?.LastName
+                                </td>
+
+                                <td>
+                                    ₹@fee.TotalAmount.ToString("N2")
+                                </td>
+
+                                <td class="text-success">
+                                    ₹@fee.PaidAmount.ToString("N2")
+                                </td>
+
+                                <td class="text-danger">
+                                    ₹@fee.DueAmount.ToString("N2")
+                                </td>
+
+                                <td>
+                                    @fee.Status
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5"
+                                class="text-center text-muted">
+                                No fee records found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

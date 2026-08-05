@@ -1,0 +1,88 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Attendance.CreateModel
+
+@{
+    ViewData["Title"] = "Add Attendance";
+}
+
+<h2 class="mb-4">Add Attendance</h2>
+
+<form method="post">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Student</label>
+
+            <select asp-for="Attendance.StudentId"
+                    asp-items="Model.StudentList"
+                    class="form-select">
+                <option value="">-- Select Student --</option>
+            </select>
+
+            <span asp-validation-for="Attendance.StudentId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Subject</label>
+
+            <select asp-for="Attendance.SubjectId"
+                    asp-items="Model.SubjectList"
+                    class="form-select">
+                <option value="">-- Select Subject --</option>
+            </select>
+
+            <span asp-validation-for="Attendance.SubjectId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Attendance.AttendanceDate"
+                   class="form-label"></label>
+
+            <input asp-for="Attendance.AttendanceDate"
+                   type="date"
+                   class="form-control" />
+
+            <span asp-validation-for="Attendance.AttendanceDate"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <label asp-for="Attendance.Status"
+                   class="form-label"></label>
+
+            <select asp-for="Attendance.Status"
+                    asp-items="Html.GetEnumSelectList<CollegeManagementSystem.Enums.AttendanceStatus>()"
+                    class="form-select">
+
+                <option value="">-- Select Status --</option>
+
+            </select>
+
+            <span asp-validation-for="Attendance.Status"
+                  class="text-danger"></span>
+
+        </div>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save
+    </button>
+
+    <a asp-page="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

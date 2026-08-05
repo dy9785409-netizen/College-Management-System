@@ -1,0 +1,90 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Fees.CreateModel
+
+@{
+    ViewData["Title"] = "Add Fee";
+}
+
+<h2 class="mb-4">Add Fee</h2>
+
+<form method="post">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Student</label>
+        <select asp-for="Fee.StudentId"
+                asp-items="Model.StudentList"
+                class="form-select">
+            <option value="">-- Select Student --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Fee.TotalAmount"></label>
+        <input asp-for="Fee.TotalAmount" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Fee.PaidAmount"></label>
+        <input asp-for="Fee.PaidAmount" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Fee.DueAmount"></label>
+        <input asp-for="Fee.DueAmount" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Fee.PaymentDate"></label>
+        <input asp-for="Fee.PaymentDate"
+               type="date"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Fee.PaymentMode"></label>
+        <select asp-for="Fee.PaymentMode"
+                class="form-select">
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>Card</option>
+            <option>Net Banking</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Fee.Status"></label>
+        <select asp-for="Fee.Status"
+                asp-items="Html.GetEnumSelectList<CollegeManagementSystem.Enums.FeeStatus>()"
+                class="form-select">
+        </select>
+    </div>
+
+    <button class="btn btn-primary">
+        Save
+    </button>
+
+    <a asp-page="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<script>
+    document.addEventListener("input", function () {
+
+        let total = parseFloat(document.getElementById("Fee_TotalAmount").value) || 0;
+
+        let paid = parseFloat(document.getElementById("Fee_PaidAmount").value) || 0;
+
+        document.getElementById("Fee_DueAmount").value = total - paid;
+
+    });
+</script>

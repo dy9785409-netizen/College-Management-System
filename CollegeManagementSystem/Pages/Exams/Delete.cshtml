@@ -1,0 +1,71 @@
+﻿@page "{id:int}"
+@model CollegeManagementSystem.Pages.Exams.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Exam";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-danger text-white">
+            <h3>Delete Exam</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-danger">
+                <strong>Warning!</strong> Are you sure you want to delete this exam?
+            </div>
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Exam Name</th>
+                    <td>@Model.Exam.ExamName</td>
+                </tr>
+
+                <tr>
+                    <th>Semester</th>
+                    <td>@Model.Exam.Semester</td>
+                </tr>
+
+                <tr>
+                    <th>Exam Date</th>
+                    <td>@Model.Exam.ExamDate.ToString("dd-MM-yyyy")</td>
+                </tr>
+
+                <tr>
+                    <th>Total Marks</th>
+                    <td>@Model.Exam.TotalMarks</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        @(Model.Exam.Status ? "Active" : "Inactive")
+                    </td>
+                </tr>
+
+            </table>
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Exam.ExamId" />
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </button>
+
+                <a asp-page="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

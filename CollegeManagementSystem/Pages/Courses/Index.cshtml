@@ -1,0 +1,89 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Courses.IndexModel
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>Course List</h2>
+
+    <a asp-page="Create" class="btn btn-primary">
+        + Add Course
+    </a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Department</th>
+            <th>Course Code</th>
+            <th>Course Name</th>
+            <th>Duration</th>
+            <th>Semester</th>
+            <th>Fees</th>
+            <th>Status</th>
+            <th width="180">Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model.Courses)
+        {
+            <tr>
+
+                <td>@item.Department?.DepartmentName</td>
+
+                <td>@item.CourseCode</td>
+
+                <td>@item.CourseName</td>
+
+                <td>@item.Duration Years</td>
+
+                <td>@item.SemesterCount</td>
+
+                <td>@item.Fees</td>
+
+                <td>
+
+                    @if (item.Status)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactive</span>
+                    }
+
+                </td>
+
+                <td>
+
+                    <a asp-page="Edit"
+                       asp-route-id="@item.CourseId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="Delete"
+                       asp-route-id="@item.CourseId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

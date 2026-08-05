@@ -1,0 +1,96 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Students.IndexModel
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h2>Student Management</h2>
+
+<!-- Print के समय hide होगा -->
+<a asp-page="Create"
+   class="btn btn-primary mb-3 no-print">
+    Add New Student
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Enrollment No</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Course</th>
+            <th>Semester</th>
+            <th>Status</th>
+
+            <!-- Print के समय Action heading hide -->
+            <th class="no-print">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model.Students != null && Model.Students.Any())
+        {
+            @foreach (var student in Model.Students)
+            {
+                <tr>
+                    <td>@student.EnrollmentNo</td>
+
+                    <td>
+                        @student.FirstName @student.LastName
+                    </td>
+
+                    <td>@student.Gender</td>
+
+                    <td>@student.Phone</td>
+
+                    <td>
+                        @student.Department?.DepartmentName
+                    </td>
+
+                    <td>
+                        @student.Course?.CourseName
+                    </td>
+
+                    <td>@student.CurrentSemester</td>
+
+                    <td>
+                        @if (student.Status)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </td>
+
+                    <!-- Print के समय Edit/Delete hide -->
+                    <td class="no-print">
+                        <a asp-page="Edit"
+                           asp-route-id="@student.StudentId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-page="Delete"
+                           asp-route-id="@student.StudentId"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="9" class="text-center">
+                    No students found.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

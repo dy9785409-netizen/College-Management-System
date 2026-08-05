@@ -1,0 +1,95 @@
+﻿@page
+@model CollegeManagementSystem.Pages.Exams.CreateModel
+
+@{
+    ViewData["Title"] = "Add Exam";
+}
+
+<h2 class="mb-4">Add Exam</h2>
+
+<form method="post">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+            <label asp-for="Exam.ExamName" class="form-label"></label>
+
+            <input asp-for="Exam.ExamName" class="form-control" />
+
+            <span asp-validation-for="Exam.ExamName" class="text-danger"></span>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <label asp-for="Exam.Semester" class="form-label"></label>
+
+            <input asp-for="Exam.Semester"
+                   type="number"
+                   class="form-control" />
+
+            <span asp-validation-for="Exam.Semester" class="text-danger"></span>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <label asp-for="Exam.ExamDate" class="form-label"></label>
+
+            <input asp-for="Exam.ExamDate"
+                   type="date"
+                   class="form-control" />
+
+            <span asp-validation-for="Exam.ExamDate" class="text-danger"></span>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <label asp-for="Exam.TotalMarks" class="form-label"></label>
+
+            <input asp-for="Exam.TotalMarks"
+                   type="number"
+                   class="form-control" />
+
+            <span asp-validation-for="Exam.TotalMarks" class="text-danger"></span>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="form-check mt-4">
+
+                <input asp-for="Exam.Status"
+                       class="form-check-input" />
+
+                <label asp-for="Exam.Status"
+                       class="form-check-label">
+                    Active
+                </label>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Save
+    </button>
+
+    <a asp-page="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

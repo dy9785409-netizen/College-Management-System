@@ -1,0 +1,82 @@
+﻿@page "{id:int}"
+@model CollegeManagementSystem.Pages.Marks.EditModel
+
+@{
+    ViewData["Title"] = "Edit Marks";
+}
+
+<h2>Edit Marks</h2>
+
+<hr />
+
+<form method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3"></div>
+
+    <input type="hidden" asp-for="Mark.MarkId" />
+
+    <div class="mb-3">
+        <label class="form-label">Student</label>
+
+        <select asp-for="Mark.StudentId"
+                asp-items="Model.StudentList"
+                class="form-select">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Subject</label>
+
+        <select asp-for="Mark.SubjectId"
+                asp-items="Model.SubjectList"
+                class="form-select">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Exam</label>
+
+        <select asp-for="Mark.ExamId"
+                asp-items="Model.ExamList"
+                class="form-select">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Mark.ObtainedMarks"
+               class="form-label"></label>
+
+        <input asp-for="Mark.ObtainedMarks"
+               type="number"
+               class="form-control" />
+
+        <span asp-validation-for="Mark.ObtainedMarks"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Mark.TotalMarks"
+               class="form-label"></label>
+
+        <input asp-for="Mark.TotalMarks"
+               type="number"
+               class="form-control" />
+
+        <span asp-validation-for="Mark.TotalMarks"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update Marks
+    </button>
+
+    <a asp-page="./Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

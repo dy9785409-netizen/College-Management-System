@@ -1,0 +1,65 @@
+﻿@page "{id:int}"
+@model CollegeManagementSystem.Pages.Fees.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Fee";
+}
+
+<h2 class="mb-4">Delete Fee</h2>
+
+<div class="alert alert-danger">
+    <strong>Warning!</strong> Are you sure you want to delete this fee record?
+</div>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Student</th>
+        <td>@Model.Fee.Student?.FirstName @Model.Fee.Student?.LastName</td>
+    </tr>
+
+    <tr>
+        <th>Total Amount</th>
+        <td>@Model.Fee.TotalAmount</td>
+    </tr>
+
+    <tr>
+        <th>Paid Amount</th>
+        <td>@Model.Fee.PaidAmount</td>
+    </tr>
+
+    <tr>
+        <th>Due Amount</th>
+        <td>@Model.Fee.DueAmount</td>
+    </tr>
+
+    <tr>
+        <th>Payment Date</th>
+        <td>@Model.Fee.PaymentDate.ToShortDateString()</td>
+    </tr>
+
+    <tr>
+        <th>Payment Mode</th>
+        <td>@Model.Fee.PaymentMode</td>
+    </tr>
+
+    <tr>
+        <th>Status</th>
+        <td>@Model.Fee.Status</td>
+    </tr>
+
+</table>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Fee.FeeId" />
+
+    <button type="submit" class="btn btn-danger">
+        Delete
+    </button>
+
+    <a asp-page="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
