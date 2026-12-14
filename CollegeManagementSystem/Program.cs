@@ -44,6 +44,14 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeFolder("/Attendance", "TeacherOrAdmin");
     options.Conventions.AuthorizeFolder("/Marks", "TeacherOrAdmin");
 
+    // Until row-level write checks are added to every mutation handler,
+    // keep create/edit/delete restricted to Admin. Teachers retain assigned-record views.
+    foreach (var page in new[] { "/Attendance/Create", "/Attendance/Edit", "/Attendance/Delete",
+                                 "/Marks/Create", "/Marks/Edit", "/Marks/Delete" })
+    {
+        options.Conventions.AuthorizePage(page, "AdminOnly");
+    }
+
     // Results page applies per-role row-level filtering in its PageModel.
     options.Conventions.AuthorizeFolder("/Result", "AuthenticatedUser");
     options.Conventions.AuthorizeFolder("/Dashboard", "AuthenticatedUser");
