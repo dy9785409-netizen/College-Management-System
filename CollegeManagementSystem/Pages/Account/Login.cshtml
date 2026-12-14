@@ -2,115 +2,278 @@
 @model CollegeManagementSystem.Pages.Account.LoginModel
 
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "Sign In";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+            radial-gradient(circle at 15% 15%, rgba(92, 75, 180, .34), transparent 32%),
+            radial-gradient(circle at 85% 85%, rgba(20, 160, 170, .22), transparent 30%),
+            linear-gradient(135deg, #080d25 0%, #111b3d 52%, #172c50 100%);
+        background-attachment: fixed;
+    }
 
-        <div class="col-md-5">
+    .login-stage {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 16px;
+        position: relative;
+        overflow: hidden;
+    }
 
-            <div class="card shadow">
+    .login-stage::before,
+    .login-stage::after {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border: 1px solid rgba(255,255,255,.09);
+        border-radius: 50%;
+        pointer-events: none;
+    }
 
-                <div class="card-header bg-primary text-white text-center">
-                    <h3>College Management System</h3>
-                    <p class="mb-0">Admin Login</p>
+    .login-stage::before { top: -150px; right: -90px; }
+    .login-stage::after { bottom: -190px; left: -110px; width: 420px; height: 420px; }
+
+    .login-shell {
+        width: min(100%, 960px);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 26px;
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 28px 80px rgba(0,0,0,.38);
+        position: relative;
+        z-index: 1;
+    }
+
+    .login-showcase {
+        padding: 58px 46px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+            radial-gradient(circle at 80% 20%, rgba(69, 215, 207, .22), transparent 32%),
+            linear-gradient(150deg, #17234d, #263b70 58%, #176a78);
+    }
+
+    .brand-mark {
+        width: 62px;
+        height: 62px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        color: #122347;
+        background: linear-gradient(135deg, #ffe6a3, #d7b568);
+        font-size: 27px;
+        font-weight: 800;
+        box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .showcase-copy { margin-top: 62px; }
+    .showcase-copy h1 {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        line-height: 1.15;
+        font-weight: 750;
+        letter-spacing: -.8px;
+    }
+    .showcase-copy p {
+        color: rgba(255,255,255,.76);
+        line-height: 1.8;
+        max-width: 360px;
+    }
+    .showcase-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 18px;
+        padding: 9px 14px;
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 999px;
+        color: #f8e6b8;
+        font-size: .85rem;
+        background: rgba(255,255,255,.07);
+    }
+    .showcase-footer {
+        margin-top: 55px;
+        color: rgba(255,255,255,.55);
+        font-size: .8rem;
+    }
+
+    .login-panel {
+        padding: 58px 54px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login-kicker {
+        color: #a17b35;
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .login-heading {
+        color: #172344;
+        font-weight: 800;
+        letter-spacing: -.6px;
+        margin: 9px 0 7px;
+    }
+
+    .login-subtitle { color: #778096; margin-bottom: 30px; }
+
+    .login-panel .form-label {
+        color: #273653;
+        font-size: .9rem;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .login-panel .form-control {
+        min-height: 51px;
+        border: 1px solid #dce2ec;
+        border-radius: 12px;
+        background: #f8faff;
+        padding: 12px 15px;
+    }
+
+    .login-panel .form-control:focus {
+        border-color: #6578c5;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(101,120,197,.13);
+    }
+
+    .login-panel .form-check-input:checked {
+        background-color: #263d75;
+        border-color: #263d75;
+    }
+
+    .login-submit {
+        min-height: 52px;
+        border: 0;
+        border-radius: 12px;
+        color: #152344;
+        font-weight: 800;
+        letter-spacing: .3px;
+        background: linear-gradient(100deg, #f2d58e, #d4ad5e);
+        box-shadow: 0 10px 22px rgba(174,133,53,.22);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .login-submit:hover {
+        color: #152344;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px rgba(174,133,53,.3);
+        background: linear-gradient(100deg, #f7dfa5, #dfbd76);
+    }
+
+    .login-link { color: #344c88; font-weight: 650; }
+    .login-link:hover { color: #17234b; }
+    .login-security {
+        color: #8a93a5;
+        font-size: .78rem;
+        text-align: center;
+        margin-top: 24px;
+    }
+
+    @media (max-width: 767.98px) {
+        .login-shell { grid-template-columns: 1fr; max-width: 480px; }
+        .login-showcase { padding: 30px 30px 25px; }
+        .showcase-copy { margin-top: 28px; }
+        .showcase-copy h1 { font-size: 2rem; }
+        .showcase-footer { margin-top: 25px; }
+        .login-panel { padding: 38px 30px; }
+    }
+</style>
+
+<div class="login-stage">
+    <div class="login-shell">
+        <section class="login-showcase">
+            <div>
+                <div class="brand-mark">C</div>
+                <div class="showcase-copy">
+                    <div class="text-uppercase small fw-bold mb-3" style="letter-spacing:2px;color:#f3d58f;">
+                        College Management System
+                    </div>
+                    <h1>One Campus.<br />One Connected Experience.</h1>
+                    <p class="mt-3">
+                        A smarter way to manage academic activities, student records
+                        and campus operations from one secure place.
+                    </p>
+                    <span class="showcase-tag">
+                        <span aria-hidden="true">✦</span> Secure Academic Portal
+                    </span>
                 </div>
-
-                <div class="card-body">
-
-                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
-                    {
-                        <div class="alert alert-danger">
-                            @Model.ErrorMessage
-                        </div>
-                    }
-
-                    <form method="post">
-
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3">
-                        </div>
-
-                        <!-- Email -->
-                        <div class="mb-3">
-
-                            <label asp-for="Login.Email"
-                                   class="form-label">
-                            </label>
-
-                            <input asp-for="Login.Email"
-                                   class="form-control"
-                                   placeholder="Enter Email" />
-
-                            <span asp-validation-for="Login.Email"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-                        <!-- Password -->
-                        <div class="mb-3">
-
-                            <label asp-for="Login.Password"
-                                   class="form-label">
-                            </label>
-
-                            <input asp-for="Login.Password"
-                                   class="form-control"
-                                   placeholder="Enter Password" />
-
-                            <span asp-validation-for="Login.Password"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-                        <!-- Remember Me + Forgot Password -->
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-
-                            <div class="form-check">
-
-                                <input asp-for="Login.RememberMe"
-                                       class="form-check-input" />
-
-                                <label asp-for="Login.RememberMe"
-                                       class="form-check-label">
-                                    Remember Me
-                                </label>
-
-                            </div>
-
-                            <a asp-page="/Account/ForgotPassword"
-                               class="text-decoration-none">
-                                Forgot Password?
-                            </a>
-
-                        </div>
-
-                        <!-- Login Button -->
-                        <button type="submit"
-                                class="btn btn-primary w-100">
-                            Login
-                        </button>
-
-                    </form>
-
-                </div>
-
             </div>
+            <div class="showcase-footer">© @DateTime.Now.Year College Management System</div>
+        </section>
 
-        </div>
+        <section class="login-panel">
+            <div class="login-kicker">Welcome back</div>
+            <h2 class="login-heading">Sign in to your account</h2>
+            <p class="login-subtitle">Enter your registered details to continue.</p>
 
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger rounded-3" role="alert">
+                    @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-4">
+                    <label asp-for="Login.Email" class="form-label">Email address</label>
+                    <input asp-for="Login.Email"
+                           class="form-control"
+                           type="email"
+                           placeholder="name@example.com"
+                           autocomplete="username" />
+                    <span asp-validation-for="Login.Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Login.Password" class="form-label">Password</label>
+                    <input asp-for="Login.Password"
+                           class="form-control"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" />
+                    <span asp-validation-for="Login.Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                    <div class="form-check">
+                        <input asp-for="Login.RememberMe" class="form-check-input" />
+                        <label asp-for="Login.RememberMe" class="form-check-label small text-secondary">
+                            Remember me
+                        </label>
+                    </div>
+                    <a asp-page="/Account/ForgotPassword" class="login-link text-decoration-none small">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button type="submit" class="btn login-submit w-100">
+                    Sign In <span aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <div class="login-security">
+                <span aria-hidden="true">🔒</span> Your account is protected by secure sign-in.
+            </div>
+        </section>
     </div>
 </div>
-
-
-<h6 style=" text-align:center"> if you want to watch our project used this details </h6>
-<p style=" text-align:center">Email:admin@gmail.com</p>
-<p style=" text-align:center">Password Admin@123</p>
-
-
 
 @section Scripts
 {
