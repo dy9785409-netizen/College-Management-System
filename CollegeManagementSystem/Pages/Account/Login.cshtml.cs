@@ -1,4 +1,5 @@
 using CollegeManagementSystem.Data;
+using CollegeManagementSystem.Enums;
 using CollegeManagementSystem.Models;
 using CollegeManagementSystem.ViewModels;
 using Microsoft.AspNetCore.Authentication;
@@ -16,95 +17,67 @@ namespace CollegeManagementSystem.Pages.Account
         private readonly AppDbContext _context;
         private readonly IPasswordHasher<User> _passwordHasher;
 
-
-        public LoginModel(
-            AppDbContext context,
-            IPasswordHasher<User> passwordHasher)
+        public LoginModel(AppDbContext context, IPasswordHasher<User> passwordHasher)
         {
             _context = context;
             _passwordHasher = passwordHasher;
         }
 
-
         [BindProperty]
         public LoginViewModel Login { get; set; } = new();
 
-
         public string? ErrorMessage { get; set; }
 
-
-        public void OnGet()
-        {
-        }
-
+        public void OnGet() { }
 
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
-            {
                 return Page();
-            }
 
-
-            // Find user by email
+            var normalizedEmail = Login.Email.Trim();
             var user = await _context.Users
                 .Include(u => u.Role)
-                .FirstOrDefaultAsync(u => u.Email == Login.Email);
+                .FirstOrDefaultAsync(u => u.Email == normalizedEmail);
 
-
-
-            if (user == null)
+            if (user == null || user.Status != UserStatus.Active)
             {
                 ErrorMessage = "Invalid email or password.";
                 return Page();
             }
 
-
-
-            // Verify password hash
-            var result = _passwordHasher.VerifyHashedPassword(
-                user,
-                user.PasswordHash,
-                Login.Password);
-
-
-
+            var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, Login.Password);
             if (result == PasswordVerificationResult.Failed)
             {
                 ErrorMessage = "Invalid email or password.";
                 return Page();
             }
 
+            if (result == PasswordVerificationResult.SuccessRehashNeeded)
+            {
+                user.PasswordHash = _passwordHasher.HashPassword(user, Login.Password);
+                await _context.SaveChangesAsync();
+            }
 
-
-            // Create Claims
+            var roleName = user.Role?.RoleName?.Trim();
+            if (string.IsNullOrWhiteSpace(roleName))
+            {
+                ErrorMessage = "Your account does not have a valid role. Please contact the administrator.";
+                return Page();
+            }
 
             var claims = new List<Claim>
             {
-                new Claim(
-                    ClaimTypes.Name,
-                    user.FullName),
-
-                new Claim(
-                    ClaimTypes.Email,
-                    user.Email),
-
-                new Claim(
-                    ClaimTypes.Role,
-                    user.Role?.RoleName ?? "")
+                new(ClaimTypes.NameIdentifier, user.UserId.ToString()),
+                new(ClaimTypes.Name, user.FullName),
+                new(ClaimTypes.Email, user.Email),
+                new(ClaimTypes.Role, roleName)
             };
 
-
-            var claimsIdentity = new ClaimsIdentity(
-                claims,
-                CookieAuthenticationDefaults.AuthenticationScheme);
-
-
-
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(claimsIdentity));
-
+                new ClaimsPrincipal(identity));
 
             return RedirectToPage("/Dashboard/Index");
         }
