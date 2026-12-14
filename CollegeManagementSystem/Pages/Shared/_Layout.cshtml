@@ -38,6 +38,11 @@
                         <li class="nav-item mb-2"><a class="nav-link text-white" asp-page="/Marks/Index">📊 Marks</a></li>
                     }
 
+                    @if (isStudent)
+                    {
+                        <li class="nav-item mb-2"><a class="nav-link text-white" asp-page="/StudentPortal/Index">🎓 My Profile & Records</a></li>
+                    }
+
                     @if (isAdmin || isTeacher || isStudent)
                     {
                         <li class="nav-item mb-2"><a class="nav-link text-white" asp-page="/Result/Index">📄 Results</a></li>
