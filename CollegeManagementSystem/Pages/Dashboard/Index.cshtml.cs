@@ -30,47 +30,52 @@ namespace CollegeManagementSystem.Pages.Dashboard
 
         public async Task OnGetAsync()
         {
-            // Dashboard Counts
-            TotalStudents = await _context.Students
-                .CountAsync(s => !s.IsDeleted && s.Status);
+            var userId = int.Parse(User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier)!);
 
-            TotalTeachers = await _context.Teachers
-                .CountAsync(t => !t.IsDeleted);
+            if (User.IsInRole("Admin"))
+            {
+                TotalStudents = await _context.Students.CountAsync(s => !s.IsDeleted && s.Status);
+                TotalTeachers = await _context.Teachers.CountAsync(t => !t.IsDeleted);
+                TotalCourses = await _context.Courses.CountAsync(c => !c.IsDeleted);
+                TotalDepartments = await _context.Departments.CountAsync(d => !d.IsDeleted);
+                TotalFees = await _context.Fees.Where(f => !f.IsDeleted).SumAsync(f => (decimal?)f.TotalAmount) ?? 0;
+                TotalFeesCollected = await _context.Fees.Where(f => !f.IsDeleted).SumAsync(f => (decimal?)f.PaidAmount) ?? 0;
+                PendingFees = await _context.Fees.Where(f => !f.IsDeleted).SumAsync(f => (decimal?)f.DueAmount) ?? 0;
+                RecentStudents = await _context.Students.Include(s => s.Course)
+                    .Where(s => !s.IsDeleted).OrderByDescending(s => s.StudentId).Take(5).ToListAsync();
+                RecentFees = await _context.Fees.Include(f => f.Student)
+                    .Where(f => !f.IsDeleted).OrderByDescending(f => f.FeeId).Take(5).ToListAsync();
+                return;
+            }
 
-            TotalCourses = await _context.Courses
-                .CountAsync(c => !c.IsDeleted);
+            if (User.IsInRole("Teacher"))
+            {
+                var assignedStudents = _context.StudentSubjects
+                    .Where(ss => !ss.IsDeleted && !ss.Subject!.IsDeleted &&
+                                 ss.Subject.Teacher != null && ss.Subject.Teacher.UserId == userId)
+                    .Select(ss => ss.Student!)
+                    .Where(s => !s.IsDeleted && s.Status)
+                    .Distinct();
 
-            TotalDepartments = await _context.Departments
-                .CountAsync(d => !d.IsDeleted);
+                TotalStudents = await assignedStudents.CountAsync();
+                RecentStudents = await assignedStudents.Include(s => s.Course)
+                    .OrderBy(s => s.FirstName).Take(5).ToListAsync();
+                return;
+            }
 
-            // Fee Summary
-            TotalFees = await _context.Fees
-                .Where(f => !f.IsDeleted)
-                .SumAsync(f => (decimal?)f.TotalAmount) ?? 0;
+            if (User.IsInRole("Student"))
+            {
+                var ownStudent = _context.Students.Where(s =>
+                    s.UserId == userId && !s.IsDeleted && s.Status);
+                TotalStudents = await ownStudent.CountAsync();
+                RecentStudents = await ownStudent.Include(s => s.Course).ToListAsync();
 
-            TotalFeesCollected = await _context.Fees
-                .Where(f => !f.IsDeleted)
-                .SumAsync(f => (decimal?)f.PaidAmount) ?? 0;
-
-            PendingFees = await _context.Fees
-                .Where(f => !f.IsDeleted)
-                .SumAsync(f => (decimal?)f.DueAmount) ?? 0;
-
-            // Recent 5 Students
-            RecentStudents = await _context.Students
-                .Include(s => s.Course)
-                .Where(s => !s.IsDeleted)
-                .OrderByDescending(s => s.StudentId)
-                .Take(5)
-                .ToListAsync();
-
-            // Recent 5 Fee Payments
-            RecentFees = await _context.Fees
-                .Include(f => f.Student)
-                .Where(f => !f.IsDeleted)
-                .OrderByDescending(f => f.FeeId)
-                .Take(5)
-                .ToListAsync();
+                var ownFees = _context.Fees.Where(f =>
+                    !f.IsDeleted && f.Student != null && f.Student.UserId == userId);
+                TotalFees = await ownFees.SumAsync(f => (decimal?)f.TotalAmount) ?? 0;
+                TotalFeesCollected = await ownFees.SumAsync(f => (decimal?)f.PaidAmount) ?? 0;
+                PendingFees = await ownFees.SumAsync(f => (decimal?)f.DueAmount) ?? 0;
+            }
         }
     }
 }
