@@ -12,6 +12,9 @@ namespace CollegeManagementSystem.Models
         [Key]
         public int StudentId { get; set; }
 
+        // Nullable during rollout so existing student rows remain valid until accounts are linked.
+        public int? UserId { get; set; }
+
         [Required]
         [StringLength(20)]
         public string EnrollmentNo { get; set; } = string.Empty;
