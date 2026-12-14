@@ -42,6 +42,28 @@ namespace CollegeManagementSystem.Data
                 .HasIndex(x => x.Email)
                 .IsUnique();
 
+            // A login account can be linked to at most one student or teacher profile.
+            // Filtered indexes allow existing, not-yet-linked records to remain NULL.
+            modelBuilder.Entity<Student>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(s => s.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Student>()
+                .HasIndex(s => s.UserId)
+                .IsUnique()
+                .HasFilter("[UserId] IS NOT NULL");
+
+            modelBuilder.Entity<Teacher>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(t => t.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Teacher>()
+                .HasIndex(t => t.UserId)
+                .IsUnique()
+                .HasFilter("[UserId] IS NOT NULL");
+
             modelBuilder.Entity<Student>()
                 .HasIndex(x => x.EnrollmentNo)
                 .IsUnique();
