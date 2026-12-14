@@ -4,15 +4,13 @@ using CollegeManagementSystem.Seed;
 using CollegeManagementSystem.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add MVC
 builder.Services.AddControllersWithViews();
 
-// Database
-// Database
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
     options.UseSqlServer(
@@ -23,35 +21,34 @@ builder.Services.AddDbContext<AppDbContext>(options =>
                 maxRetryCount: 6,
                 maxRetryDelay: TimeSpan.FromSeconds(30),
                 errorNumbersToAdd: null);
-
             sqlOptions.CommandTimeout(120);
         });
 });
-// Password Hasher
+
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
-
-// Email Service
 builder.Services.AddTransient<EmailService>();
-
-// Session
+builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 
-// Razor Pages
 builder.Services.AddRazorPages(options =>
 {
-    options.Conventions.AuthorizeFolder("/Dashboard");
-    options.Conventions.AuthorizeFolder("/Students");
-    options.Conventions.AuthorizeFolder("/Teachers");
-    options.Conventions.AuthorizeFolder("/Courses");
-    options.Conventions.AuthorizeFolder("/Departments");
-    options.Conventions.AuthorizeFolder("/Fees");
-    options.Conventions.AuthorizeFolder("/Attendance");
-    options.Conventions.AuthorizeFolder("/Exams");
-    options.Conventions.AuthorizeFolder("/Marks");
-    options.Conventions.AuthorizeFolder("/Result");
+    // Admin-only master-data and financial-management sections.
+    options.Conventions.AuthorizeFolder("/Students", "AdminOnly");
+    options.Conventions.AuthorizeFolder("/Teachers", "AdminOnly");
+    options.Conventions.AuthorizeFolder("/Courses", "AdminOnly");
+    options.Conventions.AuthorizeFolder("/Departments", "AdminOnly");
+    options.Conventions.AuthorizeFolder("/Fees", "AdminOnly");
+    options.Conventions.AuthorizeFolder("/Exams", "AdminOnly");
+
+    // Teachers can work with academic records; Admin retains full access.
+    options.Conventions.AuthorizeFolder("/Attendance", "TeacherOrAdmin");
+    options.Conventions.AuthorizeFolder("/Marks", "TeacherOrAdmin");
+
+    // Results page applies per-role row-level filtering in its PageModel.
+    options.Conventions.AuthorizeFolder("/Result", "AuthenticatedUser");
+    options.Conventions.AuthorizeFolder("/Dashboard", "AuthenticatedUser");
 });
 
-// Cookie Authentication
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -61,12 +58,15 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
     });
 
-// Authorization
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AuthenticatedUser", policy => policy.RequireAuthenticatedUser());
+    options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+    options.AddPolicy("TeacherOrAdmin", policy => policy.RequireRole("Admin", "Teacher"));
+});
 
 var app = builder.Build();
 
-// Configure HTTP Pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -74,26 +74,18 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
 app.UseStaticFiles();
-
 app.UseRouting();
-
 app.UseSession();
-
 app.UseAuthentication();
-
 app.UseAuthorization();
 
-// MVC Controller Routing
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Account}/{action=Login}/{id?}");
 
-// Razor Pages
 app.MapRazorPages();
 
-// Seed Database
 await DbSeeder.SeedAsync(app.Services);
 
 app.Run();
