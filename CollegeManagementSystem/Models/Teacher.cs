@@ -7,6 +7,9 @@ namespace CollegeManagementSystem.Models
         [Key]
         public int TeacherId { get; set; }
 
+        // Nullable during rollout so existing teacher rows remain valid until accounts are linked.
+        public int? UserId { get; set; }
+
         [Required]
         [StringLength(20)]
         public string EmployeeCode { get; set; } = string.Empty;
