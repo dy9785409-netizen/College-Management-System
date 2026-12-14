@@ -55,6 +55,7 @@ builder.Services.AddRazorPages(options =>
     // Results page applies per-role row-level filtering in its PageModel.
     options.Conventions.AuthorizeFolder("/Result", "AuthenticatedUser");
     options.Conventions.AuthorizeFolder("/Dashboard", "AuthenticatedUser");
+    options.Conventions.AuthorizeFolder("/StudentPortal", "StudentOnly");
 });
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -71,6 +72,7 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("AuthenticatedUser", policy => policy.RequireAuthenticatedUser());
     options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
     options.AddPolicy("TeacherOrAdmin", policy => policy.RequireRole("Admin", "Teacher"));
+    options.AddPolicy("StudentOnly", policy => policy.RequireRole("Student"));
 });
 
 var app = builder.Build();
