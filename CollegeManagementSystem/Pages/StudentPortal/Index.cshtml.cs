@@ -12,7 +12,7 @@ namespace CollegeManagementSystem.Pages.StudentPortal
         public IndexModel(AppDbContext context) => _context = context;
 
         public Student? Student { get; private set; }
-        public List<Attendance> Attendances { get; private set; } = new();
+        public List<CollegeManagementSystem.Models.Attendance> Attendances { get; private set; } = new();
         public List<Mark> Marks { get; private set; } = new();
         public List<Fee> Fees { get; private set; } = new();
 
