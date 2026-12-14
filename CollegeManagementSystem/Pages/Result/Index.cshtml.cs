@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace CollegeManagementSystem.Pages.Results
 {
@@ -34,56 +35,74 @@ namespace CollegeManagementSystem.Pages.Results
 
         public async Task OnGetAsync()
         {
-            var students = await _context.Students
-                .Where(s => !s.IsDeleted && s.Status)
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var isAdmin = User.IsInRole("Admin");
+            var isTeacher = User.IsInRole("Teacher");
+            var isStudent = User.IsInRole("Student");
+
+            var allowedStudents = _context.Students
+                .Where(s => !s.IsDeleted && s.Status);
+
+            if (isStudent)
+            {
+                allowedStudents = allowedStudents.Where(s => s.UserId == userId);
+            }
+            else if (isTeacher)
+            {
+                allowedStudents = allowedStudents.Where(s =>
+                    s.StudentSubjects!.Any(ss =>
+                        !ss.IsDeleted &&
+                        !ss.Subject!.IsDeleted &&
+                        ss.Subject.Teacher != null &&
+                        ss.Subject.Teacher.UserId == userId));
+            }
+            else if (!isAdmin)
+            {
+                Response.StatusCode = StatusCodes.Status403Forbidden;
+                return;
+            }
+
+            var students = await allowedStudents
                 .Select(s => new
                 {
                     s.StudentId,
-                    FullName = s.EnrollmentNo + " - " +
-                               s.FirstName + " " +
-                               (s.LastName ?? "")
+                    FullName = s.EnrollmentNo + " - " + s.FirstName + " " + (s.LastName ?? "")
                 })
                 .ToListAsync();
 
-            StudentList = new SelectList(
-                students,
-                "StudentId",
-                "FullName",
-                StudentId
-            );
+            StudentList = new SelectList(students, "StudentId", "FullName", StudentId);
 
-            if (StudentId == null)
+            // Students are always restricted to their own profile. A teacher can
+            // view only students enrolled in at least one of their assigned subjects.
+            if (isStudent)
+            {
+                StudentId = students.Select(s => (int?)s.StudentId).SingleOrDefault();
+            }
+
+            if (StudentId == null || !students.Any(s => s.StudentId == StudentId.Value))
                 return;
 
-            Student = await _context.Students
+            Student = await allowedStudents
                 .Include(s => s.Department)
                 .Include(s => s.Course)
-                .FirstOrDefaultAsync(s =>
-                    s.StudentId == StudentId);
+                .FirstOrDefaultAsync(s => s.StudentId == StudentId.Value);
+
+            if (Student == null)
+                return;
 
             Marks = await _context.Marks
                 .Include(m => m.Subject)
                 .Include(m => m.Exam)
-                .Where(m =>
-                    m.StudentId == StudentId &&
-                    !m.IsDeleted)
+                .Where(m => m.StudentId == StudentId.Value && !m.IsDeleted)
                 .ToListAsync();
 
             if (Marks.Any())
             {
                 TotalObtained = Marks.Sum(m => m.ObtainedMarks);
                 TotalMaximum = Marks.Sum(m => m.TotalMarks);
-
-                Percentage = TotalMaximum > 0
-                    ? (double)TotalObtained / TotalMaximum * 100
-                    : 0;
-
+                Percentage = TotalMaximum > 0 ? (double)TotalObtained / TotalMaximum * 100 : 0;
                 OverallGrade = CalculateGrade(Percentage);
-
-                ResultStatus = Marks.Any(m =>
-                    m.ObtainedMarks < m.TotalMarks * 0.33)
-                    ? "Fail"
-                    : "Pass";
+                ResultStatus = Marks.Any(m => m.ObtainedMarks < m.TotalMarks * 0.33) ? "Fail" : "Pass";
             }
         }
 
